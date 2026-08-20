@@ -10,7 +10,7 @@ export class UsersService {
     return this.usersRepository.findAll();
   }
 
-  async findOne(id: number) {
+  async findOne(id: string) {
     const user = await this.usersRepository.findById(id);
 
     if (!user) {
@@ -20,7 +20,5 @@ export class UsersService {
     return user;
   }
 
-  create(createUserDto: CreateUserDto) {
-    return this.usersRepository.create(createUserDto.name, createUserDto.email);
-  }
+  
 }

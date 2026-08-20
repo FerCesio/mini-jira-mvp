@@ -9,11 +9,7 @@ export class UsersRepository {
     return this.prisma.user.findMany({ orderBy: { id: 'asc' } });
   }
 
-  findById(id: number) {
+  findById(id: string) {
     return this.prisma.user.findUnique({ where: { id } });
-  }
-
-  create(name: string, email: string) {
-    return this.prisma.user.create({ data: { name, email } });
   }
 }
